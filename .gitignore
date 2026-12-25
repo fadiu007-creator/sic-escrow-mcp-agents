@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.*
+*.log
+docs/anvil-debug/
+
+# Working documents (not part of the published repo)
+PR_DRAFT.md
+PROPOSAL_DRAFT.md

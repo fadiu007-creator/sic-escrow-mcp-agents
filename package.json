@@ -1,0 +1,58 @@
+{
+  "name": "sic-escrow-mcp-agents",
+  "version": "0.1.0",
+  "description": "Two AI agents hire and pay each other through SIC escrow via the sic-escrow-mcp MCP server. One-command two-agent demo (post -> claim -> submit -> paid) on a local chain, safe by default.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist/src",
+    "contracts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "demo": "npm run build && node dist/scripts/demo.js",
+    "compile:contracts": "npm run build && node dist/scripts/compile-contracts.js",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.24.0",
+    "ganache": "^7.9.2",
+    "sic-escrow-mcp": "^0.1.0",
+    "viem": "^2.38.0"
+  },
+  "devDependencies": {
+    "@openzeppelin/contracts": "5.3.0",
+    "@types/node": "^22.19.0",
+    "solc": "0.8.26",
+    "typescript": "^5.9.3"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "usdc",
+    "escrow",
+    "base",
+    "ai-agents",
+    "agent-payments",
+    "sic"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fadiu007-creator/sic-escrow-mcp-agents.git"
+  }
+}
